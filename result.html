@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analysis Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container fade-in">
+
+    <h1>Analysis Result</h1>
+
+    <div class="card">
+        <h3>Transcribed Text</h3>
+        <p>{{ text }}</p>
+    </div>
+
+    <div class="card result">
+        <h2>
+            {% if label == "toxic" %}
+                Hate Speech Detected ❌
+            {% else %}
+                No Hate Speech Detected ✅
+            {% endif %}
+        </h2>
+        <div class="progress">
+            <div class="progress-bar" style="width: {{ score }}%"></div>
+        </div>
+        <p>Confidence: {{ score }}%</p>
+    </div>
+
+    <a href="/" class="back-btn">Analyze Another File</a>
+
+</div>
+
+</body>
+</html>
